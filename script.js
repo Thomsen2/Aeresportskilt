@@ -664,6 +664,8 @@ document.querySelectorAll('.sign-form').forEach(function (form) {
         var pickupChecked = pickupToggle ? pickupToggle.checked : false;
         var mountingEl = this.querySelector('.mounting-toggle');
         var mountingChecked = mountingEl ? mountingEl.checked : false;
+        var expressEl = this.querySelector('.express-toggle');
+        var expressChecked = expressEl ? expressEl.checked : false;
 
         var variants = [];
         this.querySelectorAll('.variant-toggle:checked').forEach(function (el) {
@@ -789,6 +791,9 @@ document.querySelectorAll('.sign-form').forEach(function (form) {
             Mail: payload.mail || '',
             Mobil: payload.mobil || ''
         };
+        if (expressEl) {
+            emailBody.Ekspres = expressChecked ? 'Ja (+100 kr)' : 'Nej';
+        }
 
         fetch('/', {
             method: 'POST',
