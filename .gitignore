@@ -20,6 +20,7 @@ search-console/data/history/
 
 # Local Netlify folder
 .netlify
+node_modules/
 
 # Images hosted on Cloudflare R2 — keep out of Git/Netlify
 *.png

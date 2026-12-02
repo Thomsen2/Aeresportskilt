@@ -1,2 +1,7 @@
 /bordkort     https://bordkort.dk/    301
 /bordkort/    https://bordkort.dk/    301
+
+/fra-qr       /.netlify/functions/qr-scan     200!
+/fra-qr/      /.netlify/functions/qr-scan     200!
+/qr-besog     /.netlify/functions/qr-besog    200!
+/qr-besog/    /.netlify/functions/qr-besog    200!

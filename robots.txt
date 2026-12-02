@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /fra-qr
+Disallow: /qr-besog
 
 Sitemap: https://xn--resportskilt-5cb.dk/sitemap.xml
