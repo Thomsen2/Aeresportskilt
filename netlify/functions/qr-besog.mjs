@@ -1,5 +1,5 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { hentBesog, laasSide, side } from "../lib/qr-lager.mjs";
+import { BUTIK, hentBesog, laasSide, side } from "../lib/qr-lager.mjs";
 
 const COOKIE = "qr_besog";
 
@@ -82,11 +82,14 @@ export default async (request) => {
     return new Response(laasSide(false), { status: 200, headers: htmlHeaders() });
   }
 
-  try {
-    const tider = await hentBesog();
-    return new Response(side(tider), { status: 200, headers: htmlHeaders() });
-  } catch (error) {
-    console.error("QR-oversigt fejlede", error);
-    return new Response(side([], true), { status: 200, headers: htmlHeaders() });
-  }
+  const laes = async (navn) => {
+    try {
+      return { tider: await hentBesog(navn), fejl: false };
+    } catch (error) {
+      console.error("QR-oversigt fejlede", navn, error);
+      return { tider: [], fejl: true };
+    }
+  };
+  const [qr, butik] = await Promise.all([laes(), laes(BUTIK)]);
+  return new Response(side(qr.tider, qr.fejl, butik), { status: 200, headers: htmlHeaders() });
 };

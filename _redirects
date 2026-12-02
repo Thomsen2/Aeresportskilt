@@ -3,5 +3,7 @@
 
 /fra-qr       /.netlify/functions/qr-scan     200!
 /fra-qr/      /.netlify/functions/qr-scan     200!
+/fra-butik    /.netlify/functions/qr-butik    200!
+/fra-butik/   /.netlify/functions/qr-butik    200!
 /qr-besog     /.netlify/functions/qr-besog    200!
 /qr-besog/    /.netlify/functions/qr-besog    200!
