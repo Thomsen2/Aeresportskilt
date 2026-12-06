@@ -829,8 +829,13 @@ button.nav-link.active {
 }
 
 .page-aesport-home #eget-design {
-    display: none !important;
+    display: block !important;
     scroll-margin-top: 5.5rem;
+}
+
+.page-aesport-home.aesport-view-catalog #eget-design,
+.page-aesport-home.aesport-view-faq #eget-design {
+    display: none !important;
 }
 
 .page-aesport-home.aesport-view-eget-design #eget-design {
